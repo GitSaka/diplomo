@@ -1,69 +1,106 @@
-import Image from "next/image";
+import Link from "next/link";
+import Coquille from "@/components/Coquille";
+import CarteFormation from "@/components/CarteFormation";
+import { formations, formateurs } from "@/data/exemples";
 
-export default function Home() {
+const etapes = [
+  "Regarde les leçons vidéo",
+  "Passe l’examen en appel vidéo",
+  "Télécharge ton attestation",
+];
+
+const puces = ["Tout", "Gratuit", "Informatique", "Marketing digital", "Excel", "Anglais", "Entrepreneuriat", "Design graphique"];
+
+export default function Accueil() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <Coquille>
+      <section className="flex flex-wrap items-center gap-6 rounded-[20px] bg-brand-dark p-8 text-white">
+        <div className="flex flex-[1_1_360px] flex-col gap-3">
+          <h1 className="text-4xl leading-[1.15] font-bold">
+            Apprends en vidéo, passe ton examen, reçois ton attestation
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="text-base leading-relaxed text-[#cfe7e0]">
+            Des formations courtes et pratiques avec de vrais formateurs. Commence gratuitement.
           </p>
+          <div className="flex flex-wrap gap-2.5 pt-1.5">
+            <Link
+              href="/explorer"
+              className="inline-flex min-h-11 items-center rounded-full border border-accent bg-accent px-[18px] text-sm font-semibold text-[#3b2200]"
+            >
+              Voir les formations gratuites
+            </Link>
+            <Link
+              href="/explorer"
+              className="inline-flex min-h-11 items-center rounded-full border border-[#5c8c80] px-[18px] text-sm font-semibold text-white"
+            >
+              Comment ça marche
+            </Link>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+
+        <div className="flex flex-[0_1_380px] flex-col gap-2.5">
+          {etapes.map((t, i) => (
+            <div key={t} className="flex items-center gap-3 rounded-[14px] bg-[#134b40] px-3.5 py-3">
+              <span className="flex size-[30px] items-center justify-center rounded-full bg-accent text-sm font-bold text-[#3b2200]">
+                {i + 1}
+              </span>
+              <span className="text-[15px] font-medium">{t}</span>
+            </div>
+          ))}
         </div>
-      </main>
-    </div>
+      </section>
+
+      <div className="flex gap-2.5 overflow-x-auto pb-1">
+        {puces.map((p, i) => (
+          <button
+            key={p}
+            type="button"
+            className={`inline-flex min-h-10 items-center rounded-full px-4 text-sm font-medium whitespace-nowrap ${
+              i === 0 ? "bg-gray-900 text-white" : "bg-gray-100 text-gray-700 hover:bg-gray-200"
+            }`}
+          >
+            {p}
+          </button>
+        ))}
+      </div>
+
+      <section className="flex flex-col gap-4">
+        <div className="flex items-baseline justify-between gap-3">
+          <h2 className="text-[22px] font-semibold">Formations populaires</h2>
+          <Link href="/explorer" className="text-sm font-semibold text-brand hover:text-brand-dark">
+            Tout voir
+          </Link>
+        </div>
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(250px,1fr))] gap-x-4 gap-y-6">
+          {formations.map((f) => (
+            <CarteFormation key={f.slug} f={f} />
+          ))}
+        </div>
+      </section>
+
+      <section className="flex flex-col gap-4">
+        <h2 className="text-[22px] font-semibold">Formateurs à suivre</h2>
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-4">
+          {formateurs.map((f) => (
+            <Link
+              key={f.nom}
+              href="/chaine"
+              className="flex items-center gap-3 rounded-2xl border border-gray-200 p-4 text-gray-900"
+            >
+              <span
+                className="flex size-12 items-center justify-center rounded-full font-bold text-white"
+                style={{ background: f.couleur }}
+              >
+                {f.initiales}
+              </span>
+              <span className="flex flex-col gap-0.5">
+                <span className="text-[15px] font-semibold">{f.nom}</span>
+                <span className="text-[13px] text-gray-600">{f.sousTitre}</span>
+              </span>
+            </Link>
+          ))}
+        </div>
+      </section>
+    </Coquille>
   );
 }
