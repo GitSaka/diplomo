@@ -1,31 +1,36 @@
-import { seConnecter, creerCompte } from "./actions";
-
-const champ =
-  "w-full rounded-lg border border-gray-300 px-3 py-2 outline-none focus:border-emerald-700";
-const bouton =
-  "w-full rounded-lg bg-emerald-800 px-4 py-2 font-medium text-white hover:bg-emerald-900";
+import Link from "next/link";
+import FormulaireAuth from "./FormulaireAuth";
 
 export default function PageConnexion() {
   return (
-    <main className="mx-auto grid min-h-screen max-w-4xl gap-8 p-6 md:grid-cols-2 md:items-center">
-      <section className="space-y-4 rounded-2xl border border-gray-200 p-6">
-        <h1 className="text-2xl font-semibold">Se connecter</h1>
-        <form action={seConnecter} className="space-y-3">
-          <input name="email" type="email" placeholder="Email" required className={champ} />
-          <input name="password" type="password" placeholder="Mot de passe" required className={champ} />
-          <button type="submit" className={bouton}>Se connecter</button>
-        </form>
+    <div className="flex min-h-screen flex-wrap">
+      <section className="flex flex-[1_1_420px] flex-col justify-between gap-10 bg-brand-dark p-8 text-white md:p-12">
+        <Link href="/" className="flex items-center gap-2.5 text-white">
+          <span className="flex size-9 items-center justify-center rounded-[10px] bg-accent">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#3b2200" aria-hidden="true">
+              <path d="M7 4v16l13-8z" />
+            </svg>
+          </span>
+          <span className="font-display text-[21px] font-bold">Diplomo</span>
+        </Link>
+
+        <div className="flex max-w-[460px] flex-col gap-4">
+          <h2 className="text-[38px] leading-[1.15] font-bold">
+            Ta progression te suit partout, sur le web et sur ton téléphone.
+          </h2>
+          <p className="text-base leading-relaxed text-[#cfe7e0]">
+            Un seul compte pour tes formations, tes examens et tes attestations.
+          </p>
+        </div>
+
+        <p className="text-[13px] text-[#9cc5ba]">
+          Paiements sécurisés par FedaPay · Mobile Money et carte
+        </p>
       </section>
 
-      <section className="space-y-4 rounded-2xl border border-gray-200 p-6">
-        <h2 className="text-2xl font-semibold">Créer un compte</h2>
-        <form action={creerCompte} className="space-y-3">
-          <input name="nom" type="text" placeholder="Nom complet" required className={champ} />
-          <input name="email" type="email" placeholder="Email" required className={champ} />
-          <input name="password" type="password" placeholder="Mot de passe (6 caractères min.)" required minLength={6} className={champ} />
-          <button type="submit" className={bouton}>Créer mon compte</button>
-        </form>
-      </section>
-    </main>
+      <main className="flex flex-[1_1_420px] items-center justify-center px-6 py-12">
+        <FormulaireAuth />
+      </main>
+    </div>
   );
 }
