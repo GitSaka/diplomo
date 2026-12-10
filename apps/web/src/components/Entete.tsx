@@ -1,5 +1,7 @@
 import Link from "next/link";
 import MenuMobile from "./MenuMobile";
+import { Suspense } from "react";
+import ZoneUtilisateur from "./ZoneUtilisateur";
 
 export default function Entete() {
   return (
@@ -14,7 +16,7 @@ export default function Entete() {
         <span className="font-display text-[21px] font-bold">Diplomo</span>
       </Link>
 
-      <form role="search" className="mx-auto flex max-w-2xl min-w-0 flex-[1_1_320px]">
+      <form role="search" className="order-last mx-auto flex w-full max-w-2xl min-w-0 md:order-none md:w-auto md:flex-[1_1_320px]">
         <label htmlFor="q" className="sr-only">Rechercher</label>
         <input
           id="q"
@@ -34,19 +36,16 @@ export default function Entete() {
         </button>
       </form>
 
-      <div className="flex items-center gap-2">
+      <div className="ml-auto flex items-center gap-2">
         <Link
           href="/studio"
           className="hidden sm:inline-flex min-h-11 items-center rounded-full border border-gray-300 px-[18px] text-sm font-semibold hover:bg-gray-50"
         >
           Devenir formateur
         </Link>
-        <Link
-          href="/connexion"
-          className="inline-flex min-h-11 items-center rounded-full border border-brand bg-brand px-[18px] text-sm font-semibold text-white hover:bg-brand-dark"
-        >
-          Se connecter
-        </Link>
+                <Suspense fallback={<span className="block h-11 w-28" />}>
+          <ZoneUtilisateur />
+        </Suspense>
       </div>
     </header>
   );

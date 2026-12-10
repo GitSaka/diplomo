@@ -29,3 +29,23 @@ export const formateurs = [
   { nom: "Koffi Agbo", initiales: "KA", sousTitre: "Marketing digital · 5 formations", couleur: "#9A3412" },
   { nom: "Grace Mensah", initiales: "GM", sousTitre: "Langues · 2 formations", couleur: "#6D28D9" },
 ];
+
+export type ElementBibliotheque = {
+  slug: string;
+  titre: string;
+  court: string;
+  formateur: string;
+  couleur: string;
+  progression: number;
+  etat: "en-cours" | "pret" | "terminee";
+  favori?: boolean;
+};
+
+export const maBibliotheque: ElementBibliotheque[] = [
+  { slug: "site-web-de-a-a-z", titre: "Créer son site web de A à Z", court: "Site web de A à Z", formateur: "Marc Dossou", couleur: "#0B6B57", progression: 30, etat: "en-cours", favori: true },
+  { slug: "anglais-professionnel", titre: "Anglais professionnel pour débutants", court: "Anglais pro", formateur: "Grace Mensah", couleur: "#6D28D9", progression: 65, etat: "en-cours" },
+  { slug: "vendre-facebook-whatsapp", titre: "Vendre sur Facebook et WhatsApp", court: "Vendre en ligne", formateur: "Koffi Agbo", couleur: "#9A3412", progression: 10, etat: "en-cours" },
+  { slug: "design-canva", titre: "Design graphique avec Canva", court: "Canva en pratique", formateur: "Ines Houngbo", couleur: "#BE185D", progression: 100, etat: "pret" },
+  { slug: "prise-de-parole", titre: "Prise de parole en public", court: "Parler en public", formateur: "Grace Mensah", couleur: "#B45309", progression: 100, etat: "terminee" },
+  { slug: "excel-bureau", titre: "Excel pour le bureau : les essentiels", court: "Excel au bureau", formateur: "Awa Koné", couleur: "#1E40AF", progression: 100, etat: "terminee" },
+];
