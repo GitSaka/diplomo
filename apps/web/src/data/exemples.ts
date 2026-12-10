@@ -112,3 +112,30 @@ export const attestations = [
     lecons: "6 leçons, 2 h 20",
   },
 ];
+
+export const studioStats = [
+  { label: "Apprenants actifs", valeur: "3 200", detail: "+180 ce mois-ci" },
+  { label: "Revenus du mois", valeur: "142 500 FCFA", detail: "+12 % vs octobre" },
+  { label: "Examens cette semaine", valeur: "9", detail: "3 aujourd’hui" },
+  { label: "Taux de réussite", valeur: "84 %", detail: "sur 6 mois" },
+];
+
+export const studioExamens = [
+  { quand: "Auj. 14 h 00", nom: "Fatou Sow", cours: "Créer son site web de A à Z", actif: true },
+  { quand: "Auj. 16 h 30", nom: "Ibrahim Bello", cours: "Les bases de la programmation", actif: false },
+  { quand: "Demain 10 h", nom: "Aïcha Diallo", cours: "Créer son site web de A à Z", actif: false },
+];
+
+export const studioQuestions = [
+  { texte: "Ma page s’affiche sans les accents, que faire ?", meta: "Aïcha D. · Leçon 4 · il y a 5 h" },
+  { texte: "Quelle différence entre div et section ?", meta: "Paul K. · Leçon 6 · hier" },
+  { texte: "Le site ne s’ouvre pas sur mon téléphone", meta: "Nadia O. · Leçon 10 · hier" },
+];
+
+export const studioFormations = [
+  { titre: "Créer son site web de A à Z", statut: "Publiée", prix: "Gratuit", apprenants: "1 240", note: "4,8" },
+  { titre: "Les bases de la programmation", statut: "Publiée", prix: "8 000 FCFA", apprenants: "980", note: "4,7" },
+  { titre: "WordPress pour les entreprises", statut: "Publiée", prix: "10 000 FCFA", apprenants: "610", note: "4,6" },
+  { titre: "Sécuriser son site web", statut: "En validation", prix: "12 000 FCFA", apprenants: "0", note: "–" },
+  { titre: "Introduction au référencement", statut: "Brouillon", prix: "5 000 FCFA", apprenants: "0", note: "–" },
+];
