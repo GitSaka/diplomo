@@ -49,3 +49,66 @@ export const maBibliotheque: ElementBibliotheque[] = [
   { slug: "prise-de-parole", titre: "Prise de parole en public", court: "Parler en public", formateur: "Grace Mensah", couleur: "#B45309", progression: 100, etat: "terminee" },
   { slug: "excel-bureau", titre: "Excel pour le bureau : les essentiels", court: "Excel au bureau", formateur: "Awa Koné", couleur: "#1E40AF", progression: 100, etat: "terminee" },
 ];
+
+export const jourCreneaux = [
+  { label: "Ven. 11 déc.", creneaux: [{ h: "09 h 00" }, { h: "11 h 00", pris: true }, { h: "16 h 00" }] },
+  { label: "Lun. 14 déc.", creneaux: [{ h: "14 h 00" }, { h: "15 h 00" }] },
+  { label: "Mar. 15 déc.", creneaux: [{ h: "10 h 00" }, { h: "10 h 30" }, { h: "17 h 00", pris: true }] },
+  { label: "Mer. 16 déc.", creneaux: [{ h: "09 h 30" }] },
+  { label: "Jeu. 17 déc.", creneaux: [{ h: "15 h 00" }, { h: "15 h 30" }] },
+];
+
+export const historiqueExamens = [
+  { titre: "Créer son site web de A à Z", date: "28 nov. 2026", resultat: "Admis · 15/20", admis: true },
+  { titre: "Excel pour le bureau", date: "12 oct. 2026", resultat: "Ajourné · peut repasser", admis: false },
+];
+
+export const rendezVous = {
+  formation: "Anglais professionnel pour débutants",
+  formateur: "Grace Mensah",
+  initiales: "GM",
+  couleur: "#6D28D9",
+  quand: "Lundi 14 décembre 2026",
+  horaire: "15 h 00 – 15 h 20",
+  duree: "20 minutes",
+  delai: "dans 4 jours",
+  contactType: "Google Meet",
+  contactValeur: "https://meet.google.com/abc-defg-hij",
+  deroule: [
+    "Vérification d’identité",
+    "Questions sur le cours",
+    "Mise en situation pratique",
+    "Conclusion et résultat",
+  ],
+  conseils: [
+    "Prépare une pièce d’identité à montrer au formateur.",
+    "Installe-toi dans un endroit calme, avec une connexion stable.",
+    "Connexion faible ? Coupe ta caméra pour garder le son.",
+    "Sois prêt(e) 5 minutes avant l’heure.",
+  ],
+};
+
+export const attestations = [
+  {
+    code: "DIP-2026-04817",
+    nom: "Fatou Sow",
+    titre: "Créer son site web de A à Z",
+    formateur: "Marc Dossou",
+    date: "28 nov. 2026",
+    dateLongue: "28 novembre 2026",
+    mention: "Mention Bien",
+    note: "15/20",
+    lecons: "10 leçons, 6 h 20",
+  },
+  {
+    code: "DIP-2026-02291",
+    nom: "Fatou Sow",
+    titre: "Prise de parole en public",
+    formateur: "Grace Mensah",
+    date: "3 sept. 2026",
+    dateLongue: "3 septembre 2026",
+    mention: "Mention Très bien",
+    note: "17/20",
+    lecons: "6 leçons, 2 h 20",
+  },
+];

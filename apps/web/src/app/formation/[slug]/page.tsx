@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import Entete from "@/components/Entete";
 import { formations } from "@/data/exemples";
 import { apprendre, modules, avis } from "@/data/detail";
+export const instant = false;
 
 export function generateStaticParams() {
   return formations.map((f) => ({ slug: f.slug }));

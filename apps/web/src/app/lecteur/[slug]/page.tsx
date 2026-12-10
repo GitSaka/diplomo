@@ -4,6 +4,7 @@ import Entete from "@/components/Entete";
 import OngletsLecon from "@/components/OngletsLecon";
 import { formations } from "@/data/exemples";
 import { programmeLecteur, questionsExemple } from "@/data/detail";
+export const instant = false;
 
 export function generateStaticParams() {
   return formations.map((f) => ({ slug: f.slug }));
